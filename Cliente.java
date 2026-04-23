@@ -7,24 +7,44 @@ public class Cliente {
     private static final String HOST = "localhost";
     private static final int PUERTO = 5000;
     private static DateTimeFormatter formatoHora = DateTimeFormatter.ofPattern("HH:mm:ss");
+    private static String nombreUsuario;
 
     public static void main(String[] args) {
-        System.out.println("[CLIENTE] Conectando con el servidor en " + HOST + ":" + PUERTO + "...\n");
+        System.out.println("╔════════════════════════════════════════╗");
+        System.out.println("║     BIENVENIDO AL CLIENTE SOCKET      ║");
+        System.out.println("╚════════════════════════════════════════╝\n");
+
+        System.out.print("Ingrese su nombre de usuario: ");
+        BufferedReader lecturaConsola = new BufferedReader(new InputStreamReader(System.in));
+        try {
+            nombreUsuario = lecturaConsola.readLine();
+            if (nombreUsuario == null || nombreUsuario.trim().isEmpty()) {
+                nombreUsuario = "Usuario" + System.currentTimeMillis();
+            }
+        } catch (IOException e) {
+            System.err.println("[ERROR] Error al leer el nombre de usuario");
+            return;
+        }
+
+        System.out.println("\n[CLIENTE] Conectando con el servidor en " + HOST + ":" + PUERTO + "...\n");
 
         try (Socket socketCliente = new Socket(HOST, PUERTO);
              BufferedReader lecturaServidor = new BufferedReader(new InputStreamReader(socketCliente.getInputStream()));
-             PrintWriter envioAlServidor = new PrintWriter(new OutputStreamWriter(socketCliente.getOutputStream()), true);
-             BufferedReader lecturaConsola = new BufferedReader(new InputStreamReader(System.in))) {
+             PrintWriter envioAlServidor = new PrintWriter(new OutputStreamWriter(socketCliente.getOutputStream()), true)) {
 
-                
-            System.out.println("[CLIENTE] Conectado al servidor exitosamente!\n");
-            System.out.println("=== COMANDOS DISPONIBLES ===");
-            System.out.println("*VOCALES \"texto\"          - Cuenta las vocales");
-            System.out.println("*CONSONANTES \"texto\"      - Cuenta las consonantes");
-            System.out.println("*MAYUSCULAS \"texto\"       - Convierte a mayúsculas");
-            System.out.println("*LONGITUD \"texto\"         - Obtiene la longitud del texto");
-            System.out.println("salida                     - Desconectar del servidor");
-            System.out.println("============================\n");
+            System.out.println("[CLIENTE] Conectado al servidor exitosamente!");
+            System.out.println("====== Bienvenido, " + nombreUsuario + " ======\n");
+
+            // Enviar nombre de usuario al servidor
+            envioAlServidor.println(nombreUsuario);
+
+            // Mostrar menú de ayuda
+            mostrarMenu();
+
+            // Iniciar hilo para recibir mensajes del servidor
+            Thread receptorMensajes = new Thread(new ReceptorMensajes(lecturaServidor));
+            receptorMensajes.setDaemon(true);
+            receptorMensajes.start();
 
             // Leer mensajes del usuario y enviarlos al servidor
             String comandoUsuario;
@@ -37,12 +57,6 @@ public class Cliente {
                 }
 
                 envioAlServidor.println(comandoUsuario);
-
-                // Recibir respuesta del servidor
-                String respuestaServidor = lecturaServidor.readLine();
-                if (respuestaServidor != null) {
-                    System.out.println("[" + obtenerHora() + "] [SERVIDOR] " + respuestaServidor);
-                }
 
                 if (comandoUsuario.equalsIgnoreCase("salida")) {
                     System.out.println("[" + obtenerHora() + "] [CLIENTE] Desconectando...\n");
@@ -60,7 +74,47 @@ public class Cliente {
         }
     }
 
+    private static void mostrarMenu() {
+        System.out.println("\n╔═══════════════════════════════════════════════════════════╗");
+        System.out.println("║          COMANDOS DISPONIBLES                         ║");
+        System.out.println("╠═══════════════════════════════════════════════════════════╣");
+        System.out.println("║  ANÁLISIS DE TEXTO:                                       ║");
+        System.out.println("║    *VOCALES \"texto\"              - Cuenta las vocales      ║");
+        System.out.println("║    *CONSONANTES \"texto\"          - Cuenta consonantes      ║");
+        System.out.println("║                                                           ║");
+        System.out.println("║  UTILIDADES:                                              ║");
+        System.out.println("║    *FECHA                          - Fecha y hora actual    ║");
+        System.out.println("║    *CLIENTES                       - Lista clientes conn.   ║");
+        System.out.println("║    *MENSAJE @usuario \"contenido\"  - Envía mensaje privado ║");
+        System.out.println("║                                                           ║");
+        System.out.println("║  GENERAL:                                                 ║");
+        System.out.println("║    salida                          - Desconectar           ║");
+        System.out.println("╚═══════════════════════════════════════════════════════════╝\n");
+    }
+
     private static String obtenerHora() {
         return LocalDateTime.now().format(formatoHora);
+    }
+
+    // Clase interna para recibir mensajes del servidor en un hilo separado
+    static class ReceptorMensajes implements Runnable {
+        private BufferedReader lecturaServidor;
+
+        public ReceptorMensajes(BufferedReader lecturaServidor) {
+            this.lecturaServidor = lecturaServidor;
+        }
+
+        @Override
+        public void run() {
+            try {
+                String respuestaServidor;
+                while ((respuestaServidor = lecturaServidor.readLine()) != null) {
+                    System.out.println("\n[" + obtenerHora() + "] [SERVIDOR] " + respuestaServidor);
+                    System.out.print("[" + obtenerHora() + "] [TÚ] ");
+                } 
+            } catch (IOException e) {
+                System.err.println("[ERROR] Conexión perdida con el servidor");
+            }
+        }
     }
 }

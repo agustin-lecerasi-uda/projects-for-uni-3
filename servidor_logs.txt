@@ -1,0 +1,42 @@
+[2026-04-23 14:08:27] [SERVIDOR] Iniciando servidor en puerto 5000...
+[2026-04-23 14:08:27] [ERROR] Error en el servidor: Address already in use
+[2026-04-23 14:09:02] [SERVIDOR] Iniciando servidor en puerto 5000...
+[2026-04-23 14:09:02] [SERVIDOR] Servidor listo esperando conexiones...
+
+[2026-04-23 14:10:32] [14:10:32] [SERVIDOR] Nuevo cliente conectado desde: 127.0.0.1
+[2026-04-23 14:10:32] [14:10:32] [SERVIDOR] Usuario 'agus' se conectó
+
+[2026-04-23 14:13:21] [14:13:21] [SERVIDOR] Nuevo cliente conectado desde: 127.0.0.1
+[2026-04-23 14:13:21] [14:13:21] [SERVIDOR] Usuario 'jorge' se conectó
+
+[2026-04-23 14:13:24] [14:13:24] [jorge] *MENSAJE @agus "Hola agus, soy jorge desde el otro cliente"
+[2026-04-23 14:13:24] [14:13:24] [MENSAJE] De: jorge -> Para: agus | Hola agus, soy jorge desde el otro cliente
+[2026-04-23 14:13:24] [14:13:24] [ENVIANDO] Mensaje enviado a agus
+[2026-04-23 14:13:41] [14:13:41] [agus] *CLIENTES
+[2026-04-23 14:13:41] [14:13:41] [ENVIANDO] Clientes conectados: 2 - [jorge, agus]
+[2026-04-23 14:13:45] [14:13:45] [agus] salida
+[2026-04-23 14:13:45] [14:13:45] [SERVIDOR] Usuario 'agus' desconectado
+
+[2026-04-23 14:13:51] [14:13:51] [jorge] salida
+[2026-04-23 14:13:51] [14:13:51] [SERVIDOR] Usuario 'jorge' desconectado
+
+[2026-04-23 14:20:30] [SERVIDOR] Iniciando servidor en puerto 5000...
+[2026-04-23 14:20:30] [SERVIDOR] Servidor listo esperando conexiones...
+
+[2026-04-23 14:21:07] [14:21:07] [SERVIDOR] Nuevo cliente conectado desde: 127.0.0.1
+[2026-04-23 14:21:08] [14:21:08] [SERVIDOR] Usuario 'Agus' se conectó
+
+[2026-04-23 14:21:33] [14:21:33] [Agus] *MENSAJE @otro "contenido contenido"
+[2026-04-23 14:21:33] [14:21:33] [ENVIANDO] Mensaje enviado a otro
+[2026-04-23 14:47:20] [14:47:20] [SERVIDOR] Nuevo cliente conectado desde: 127.0.0.1
+[2026-04-23 14:47:20] [14:47:20] [SERVIDOR] Usuario 'suga' se conectó
+
+[2026-04-23 14:47:48] [14:47:48] [suga] *MENSAJE @Agus "mensaje a Agus"
+[2026-04-23 14:47:48] [14:47:48] [MENSAJE] De: suga -> Para: Agus | mensaje a Agus
+[2026-04-23 14:47:48] [14:47:48] [ENVIANDO] Mensaje enviado a Agus
+[2026-04-23 14:48:07] [14:48:07] [Agus] salida
+[2026-04-23 14:48:07] [14:48:07] [SERVIDOR] Usuario 'Agus' desconectado
+
+[2026-04-23 14:48:14] [14:48:14] [suga] salida
+[2026-04-23 14:48:15] [14:48:15] [SERVIDOR] Usuario 'suga' desconectado
+
